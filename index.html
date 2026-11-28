@@ -540,9 +540,17 @@
     /* ─── FOOTER ─── */
     footer {
       background: var(--navy-dark);
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .foot-top {
       display: flex; align-items: center; justify-content: space-between;
       padding: 28px 48px;
-      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .foot-bottom {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 20px 48px;
+      gap: 32px;
     }
     .foot-brand {
       font-family: var(--serif);
@@ -556,6 +564,17 @@
     }
     .foot-links a:hover { color: var(--gold); }
     .foot-cr { font-size: .62rem; letter-spacing: .08em; color: rgba(255,255,255,.18); }
+    .foot-legal {
+      display: flex; gap: 48px; flex-wrap: wrap;
+    }
+    .foot-entity {
+      font-size: .62rem; line-height: 1.7;
+      color: rgba(255,255,255,.2);
+    }
+    .foot-entity strong {
+      display: block; color: rgba(255,255,255,.32);
+      font-weight: 500; letter-spacing: .04em; margin-bottom: 2px;
+    }
 
     /* ─── RESPONSIVE ─── */
     /* ── Animations ── */
@@ -634,7 +653,9 @@
       .contact-lead { margin-bottom: 32px; }
 
       /* Footer */
-      footer { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 20px; }
+      .foot-top { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 20px; }
+      .foot-bottom { padding: 16px 20px; }
+      .foot-legal { flex-direction: column; gap: 16px; }
       .foot-links { gap: 20px; }
     }
 
@@ -681,6 +702,7 @@
       /* Footer */
       .foot-links { flex-wrap: wrap; gap: 14px; }
       .foot-cr { display: none; }
+      .foot-entity { font-size: .6rem; }
     }
   </style>
 </head>
@@ -1237,14 +1259,30 @@
 
 <!-- ══════════════════ FOOTER ══════════════════ -->
 <footer>
-  <div class="foot-brand">Easy Stavba / Чехія</div>
-  <div class="foot-links">
-    <a href="#services">Послуги</a>
-    <a href="#founder">Команда</a>
-    <a href="#process">Процес</a>
-    <a href="#contact">Контакти</a>
+  <div class="foot-top">
+    <div class="foot-brand">Easy Stavba / Чехія</div>
+    <div class="foot-links">
+      <a href="#services">Послуги</a>
+      <a href="#founder">Команда</a>
+      <a href="#process">Процес</a>
+      <a href="#contact">Контакти</a>
+    </div>
+    <div class="foot-cr">© 2026 Easy Stavba</div>
   </div>
-  <div class="foot-cr">© 2026 Easy Stavba. UA · CZ · EN</div>
+  <div class="foot-bottom">
+    <div class="foot-legal">
+      <div class="foot-entity">
+        <strong>International Medical Consulting s.r.o.</strong>
+        IČO: 05918201<br>
+        Bílkova 855/19, Staré Město, 110 00 Praha 1
+      </div>
+      <div class="foot-entity">
+        <strong>Gesta Group, LLC</strong>
+        ID: 2898571<br>
+        16192 Coastal Highway, Lewes, DE 19958, USA
+      </div>
+    </div>
+  </div>
 </footer>
 
 
