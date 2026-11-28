@@ -6,7 +6,8 @@
   <title>Easy Stavba — Правовий супровід будівництва у Чехії</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap&font-display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
       --navy:        #15223a;
@@ -132,7 +133,7 @@
       position: absolute; inset: 0;
       background:
         linear-gradient(105deg, rgba(13,24,41,.92) 38%, rgba(13,24,41,.45) 100%),
-        url('hero.jpg') center/cover no-repeat;
+        url('hero.webp') center/cover no-repeat;
     }
 
     /* Subtle diagonal lines texture */
@@ -287,7 +288,7 @@
       background:
         linear-gradient(to right, rgba(13,24,41,.15) 0%, transparent 35%),
         linear-gradient(to top, rgba(13,24,41,.35) 0%, transparent 30%),
-        url('tatiana.jpg') right center/cover no-repeat;
+        url('tatiana.webp') right center/cover no-repeat;
       /* ↓ Uncomment and set real photo:
       background-image: url('tetiana.jpg');
       background-size: cover; background-position: center top; */
@@ -312,7 +313,7 @@
       position: absolute; inset: 0;
       background:
         linear-gradient(to right, rgba(13,24,41,.88) 36%, rgba(13,24,41,.5) 100%),
-        url('approach.jpg') right center/cover no-repeat;
+        url('approach.webp') right center/cover no-repeat;
     }
 
     /* Ghost grid */
@@ -496,6 +497,28 @@
     .foot-cr { font-size: .62rem; letter-spacing: .08em; color: rgba(255,255,255,.18); }
 
     /* ─── RESPONSIVE ─── */
+    /* ── Animations ── */
+    .anim-fadeup { opacity: 0; transform: translateY(36px); transition: opacity .65s ease, transform .65s ease; }
+    .anim-left   { opacity: 0; transform: translateX(-40px); transition: opacity .6s ease, transform .6s ease; }
+    .anim-right  { opacity: 0; transform: translateX(40px);  transition: opacity .6s ease, transform .6s ease; }
+    .anim-in     { opacity: 1 !important; transform: none !important; }
+
+    /* Hero title — word-by-word reveal */
+    .hero-h1 .word { display: inline-block; opacity: 0; transform: translateY(20px); animation: wordIn .5s forwards; }
+    @keyframes wordIn { to { opacity: 1; transform: none; } }
+
+    /* Gold line grow */
+    .sec-label::after { width: 0; transition: width .6s ease .3s; }
+    .anim-in.sec-label::after { width: 36px; }
+
+    /* Stat rows — slide + fade */
+    .stat-row { border-left: 2px solid transparent; transition: border-color .4s ease, opacity .6s ease, transform .6s ease; }
+    .anim-in.stat-row { border-left-color: rgba(184,151,90,.35); }
+
+    /* Process step numbers count-up feel */
+    .step-num { transition: color .4s ease .2s; }
+    .anim-in .step-num { color: rgba(21,34,58,.18); }
+
     @media (max-width: 900px) {
       nav { padding: 16px 24px; }
       .nav-links { display: none; }
@@ -567,7 +590,7 @@
     </div>
 
     <h1 class="hero-h1">
-      Комплексний правовий супровід будівництва у Чехії
+      <span class="word" style="animation-delay:0.00s">Комплексний</span> <span class="word" style="animation-delay:0.08s">правовий</span> <span class="word" style="animation-delay:0.16s">супровід</span> <span class="word" style="animation-delay:0.24s">будівництва</span> <span class="word" style="animation-delay:0.32s">у</span> <span class="word" style="animation-delay:0.40s">Чехії</span>
     </h1>
 
     <p class="hero-lead">Для девелоперів, будівельних компаній, підрядників та інвесторів.</p>
@@ -738,7 +761,7 @@
         </div>
       </div>
       <div class="panel-visual">
-        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('land.jpg') right center/cover no-repeat;"></div>
+        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('land.webp') right center/cover no-repeat;"></div>
         <span class="panel-visual-num" aria-hidden="true">04</span>
         <span class="panel-visual-label">04 / Земля та дозволи</span>
       </div>
@@ -777,7 +800,7 @@
         </div>
       </div>
       <div class="panel-visual">
-        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('contracts.jpg') right center/cover no-repeat;"></div>
+        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('contracts.webp') right center/cover no-repeat;"></div>
         <span class="panel-visual-num" aria-hidden="true">05</span>
         <span class="panel-visual-label">05 / Договори</span>
       </div>
@@ -818,7 +841,7 @@
         </div>
       </div>
       <div class="panel-visual">
-        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('disputes.jpg') right center/cover no-repeat;"></div>
+        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('disputes.webp') right center/cover no-repeat;"></div>
         <span class="panel-visual-num" aria-hidden="true">06</span>
         <span class="panel-visual-label">06 / Спори та борги</span>
       </div>
@@ -857,7 +880,7 @@
         </div>
       </div>
       <div class="panel-visual">
-        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('workers.jpg') right center/cover no-repeat;"></div>
+        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('workers.webp') right center/cover no-repeat;"></div>
         <span class="panel-visual-num" aria-hidden="true">07</span>
         <span class="panel-visual-label">07 / Працівники</span>
       </div>
@@ -896,7 +919,7 @@
         </div>
       </div>
       <div class="panel-visual">
-        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('controls.jpg') right center/cover no-repeat;"></div>
+        <div class="panel-visual-bg" style="background: linear-gradient(to right, rgba(13,24,41,.62) 0%, rgba(13,24,41,.3) 100%), url('controls.webp') right center/cover no-repeat;"></div>
         <span class="panel-visual-num" aria-hidden="true">08</span>
         <span class="panel-visual-label">08 / Контроль та санкції</span>
       </div>
@@ -993,28 +1016,28 @@
         <div class="row2">
           <div class="field">
             <label>Ім'я</label>
-            <input type="text" placeholder="Ваше ім'я" required>
+            <input type="text" name="name" placeholder="Ваше ім'я" required>
           </div>
           <div class="field">
             <label>Компанія</label>
-            <input type="text" placeholder="Назва компанії">
+            <input type="text" name="company" placeholder="Назва компанії">
           </div>
         </div>
 
         <div class="row2">
           <div class="field">
             <label>Email</label>
-            <input type="email" placeholder="email@company.cz" required>
+            <input type="email" name="email" placeholder="email@company.cz" required>
           </div>
           <div class="field">
             <label>Телефон</label>
-            <input type="tel" placeholder="+420 ...">
+            <input type="tel" name="phone" placeholder="+420 ...">
           </div>
         </div>
 
         <div class="field">
           <label>Тема запиту</label>
-          <select>
+          <select name="topic">
             <option value="" disabled selected>Оберіть категорію</option>
             <option>Земля та дозволи</option>
             <option>Договори та контракти</option>
@@ -1027,7 +1050,7 @@
 
         <div class="field">
           <label>Опис ситуації</label>
-          <textarea rows="5" placeholder="Коротко опишіть ситуацію або запитання..."></textarea>
+          <textarea rows="5" name="message" placeholder="Коротко опишіть ситуацію або запитання..."></textarea>
         </div>
 
         <button type="submit" class="btn-gold" style="align-self:flex-start;">Надіслати запит</button>
@@ -1068,22 +1091,75 @@
     btn.disabled = true;
   }
 
-  /* Scroll-reveal: fade in sections */
-  const observer = new IntersectionObserver(entries => {
+  /* ── Scroll animations ── */
+  const io = new IntersectionObserver((entries) => {
     entries.forEach(en => {
-      if (en.isIntersecting) {
-        en.target.style.opacity = '1';
-        en.target.style.transform = 'translateY(0)';
-        observer.unobserve(en.target);
-      }
+      if (!en.isIntersecting) return;
+      en.target.classList.add('anim-in');
+      io.unobserve(en.target);
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.07 });
 
-  document.querySelectorAll('section').forEach(sec => {
-    sec.style.opacity = '0';
-    sec.style.transform = 'translateY(28px)';
-    sec.style.transition = 'opacity .6s ease, transform .6s ease';
-    observer.observe(sec);
+  // Fade up — sections
+  document.querySelectorAll('section').forEach(el => {
+    el.classList.add('anim-fadeup'); io.observe(el);
+  });
+  // Slide in from left — section labels
+  document.querySelectorAll('.sec-label').forEach(el => {
+    el.classList.add('anim-left'); io.observe(el);
+  });
+  // Fade in staggered — cards
+  document.querySelectorAll('.prob-card, .step').forEach((el, i) => {
+    el.classList.add('anim-fadeup');
+    el.style.transitionDelay = (i % 4) * 0.1 + 's';
+    io.observe(el);
+  });
+  // Slide right — service items
+  document.querySelectorAll('.item').forEach((el, i) => {
+    el.classList.add('anim-right');
+    el.style.transitionDelay = i * 0.08 + 's';
+    io.observe(el);
+  });
+  // Scale in — founder stats
+  document.querySelectorAll('.stat-row').forEach((el, i) => {
+    el.classList.add('anim-fadeup');
+    el.style.transitionDelay = i * 0.12 + 's';
+    io.observe(el);
+  });
+  // Slide left — founder left block
+  document.querySelectorAll('.founder-left').forEach(el => {
+    el.classList.add('anim-left'); io.observe(el);
+  });
+  // Slide right — founder right photo
+  document.querySelectorAll('.founder-right').forEach(el => {
+    el.classList.add('anim-right'); io.observe(el);
+  });
+
+  /* ── Form → Formspree ── */
+  document.querySelector('form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type=submit]');
+    const data = new FormData(this);
+    btn.textContent = 'Відправляємо...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('https://formspree.io/f/FORM_ID', {
+        method: 'POST', body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        btn.textContent = 'Запит надіслано ✓';
+        btn.style.background = '#4a7c59';
+        this.reset();
+      } else {
+        throw new Error();
+      }
+    } catch {
+      btn.textContent = 'Помилка. Напишіть напряму.';
+      btn.style.background = '#8b3a3a';
+      btn.disabled = false;
+    }
   });
 </script>
 </body>
