@@ -709,10 +709,12 @@
       .step { padding: 32px 20px; }
 
       /* Contact */
-      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
       .row2 { grid-template-columns: 1fr; }
-      #contact { padding: 72px 0; }
-      .contact-lead { margin-bottom: 32px; }
+      #contact { padding: 60px 0; }
+      .contact-lead { margin-bottom: 24px; }
+      .wa-block { padding: 36px 32px; }
+      .btn-whatsapp { width: 100%; justify-content: center; }
 
       /* Footer */
       .foot-top { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 20px; }
@@ -774,10 +776,24 @@
       /* Items */
       .item { gap: 12px; padding: 18px 0; }
 
+      /* WhatsApp block */
+      .wa-block { padding: 28px 20px; gap: 16px; }
+      .wa-phone { font-size: 1.3rem; }
+      .btn-whatsapp { width: 100%; justify-content: center; padding: 16px 20px; }
+
+      /* Services tabs — scrollable on mobile */
+      .tabs-bar { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; padding-bottom: 2px; }
+      .tabs-bar::-webkit-scrollbar { display: none; }
+      .tab { white-space: nowrap; flex-shrink: 0; }
+
       /* Footer */
       .foot-links { flex-wrap: wrap; gap: 14px; }
       .foot-cr { display: none; }
       .foot-entity { font-size: .6rem; }
+
+      /* Sticky CTA safe area + body padding so content not hidden */
+      .sticky-cta { padding-bottom: max(15px, env(safe-area-inset-bottom)); }
+      body { padding-bottom: 60px; }
     }
   </style>
 </head>
