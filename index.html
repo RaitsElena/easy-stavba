@@ -576,6 +576,40 @@
       font-weight: 500; letter-spacing: .04em; margin-bottom: 2px;
     }
 
+    /* ─── WHATSAPP BUTTON ─── */
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #25D366;
+      color: #fff;
+      padding: 18px 40px;
+      font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      font-family: var(--sans); font-weight: 600; border: none;
+      transition: opacity .2s, transform .15s;
+      box-shadow: 0 6px 28px rgba(37,211,102,.35);
+      border-radius: 2px;
+    }
+    .btn-whatsapp:hover { opacity: .88; transform: translateY(-2px); }
+    .btn-whatsapp svg { flex-shrink: 0; }
+
+    .wa-block {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+      padding: 48px 56px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .wa-label {
+      font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+    .wa-phone {
+      font-family: var(--serif); font-size: 1.6rem; color: var(--white);
+      letter-spacing: .04em;
+    }
+    .wa-note {
+      font-size: .82rem; color: rgba(255,255,255,.5); line-height: 1.6;
+    }
+
     /* ─── STICKY CTA ─── */
     .sticky-cta {
       position: fixed; bottom: 28px; right: 28px; z-index: 190;
@@ -775,7 +809,7 @@
         <button class="lang-opt" id="btn-cs" onclick="setLang('cs')" role="menuitem">CZ</button>
       </div>
     </div>
-    <a href="#contact" class="btn-outline" data-i18n="cta_nav">Залишити запит</a>
+    <a href="https://wa.me/420774094052" class="btn-outline" data-i18n="cta_nav" target="_blank" rel="noopener">Залишити запит</a>
   </div>
 </nav>
 
@@ -807,7 +841,7 @@
       <span class="hero-tag">Спори</span>
     </div>
 
-    <a href="#contact" class="btn-gold" data-i18n="cta_hero">
+    <a href="https://wa.me/420774094052?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82!%20%D0%9C%D0%B5%D0%BD%D0%B5%20%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%8E%D1%80%D0%B8%D0%B4%D0%B8%D1%87%D0%BD%D0%B8%D0%B9%20%D1%81%D1%83%D0%BF%D1%80%D0%BE%D0%B2%D1%96%D0%B4%20%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%BD%D0%B8%D1%86%D1%82%D0%B2%D0%B0%20%D1%83%20%D0%A7%D0%B5%D1%85%D1%96%D1%97." class="btn-gold" data-i18n="cta_hero" target="_blank" rel="noopener">
       Залишити запит
       <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -1230,9 +1264,9 @@
   <div class="wrap">
     <div class="contact-grid">
       <div>
-        <div class="sec-label label" style="margin-bottom:24px;" data-i18n="contact_label">Залишити запит</div>
-        <h2 class="contact-h2" data-i18n="contact_h2">Опишіть вашу ситуацію</h2>
-        <p class="contact-lead" data-i18n-html="contact_lead">Відповімо протягом 24 годин.<br>Перший аналіз — безкоштовно.</p>
+        <div class="sec-label label" style="margin-bottom:24px;" data-i18n="contact_label">Написати в WhatsApp</div>
+        <h2 class="contact-h2" data-i18n="contact_h2">Опишіть ситуацію — відповімо швидко</h2>
+        <p class="contact-lead" data-i18n-html="contact_lead">Перший аналіз безкоштовно.<br>Відповідаємо протягом години.</p>
 
         <div class="cinfo">
           <div class="cinfo-item">
@@ -1250,49 +1284,18 @@
         </div>
       </div>
 
-      <form onsubmit="handleSubmit(event)">
-        <div class="row2">
-          <div class="field">
-            <label data-i18n="form_name">Ім'я</label>
-            <input type="text" name="name" placeholder="Ваше ім'я" required>
-          </div>
-          <div class="field">
-            <label data-i18n="form_company">Компанія</label>
-            <input type="text" name="company" placeholder="Назва компанії">
-          </div>
-        </div>
-
-        <div class="row2">
-          <div class="field">
-            <label data-i18n="form_email">Email</label>
-            <input type="email" name="email" placeholder="email@company.cz" required>
-          </div>
-          <div class="field">
-            <label data-i18n="form_phone">Телефон</label>
-            <input type="tel" name="phone" placeholder="+420 ...">
-          </div>
-        </div>
-
-        <div class="field">
-          <label data-i18n="form_topic">Тема запиту</label>
-          <select name="topic">
-            <option value="" disabled selected>Оберіть категорію</option>
-            <option>Земля та дозволи</option>
-            <option>Договори та контракти</option>
-            <option>Спори та борги</option>
-            <option>Працівники та OSVČ</option>
-            <option>Контроль та перевірки</option>
-            <option>Інше</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label data-i18n="form_msg">Опис ситуації</label>
-          <textarea rows="5" name="message" placeholder="Коротко опишіть ситуацію або запитання..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-gold" style="align-self:flex-start;" data-i18n="form_submit">Надіслати запит</button>
-      </form>
+      <div class="wa-block">
+        <div class="wa-label" data-i18n="wa_label">Прямий зв'язок</div>
+        <div class="wa-phone">+420 774 094 052</div>
+        <p class="wa-note" data-i18n="wa_note">Напишіть у WhatsApp — опишіть вашу ситуацію, і ми відповімо протягом години з першою консультацією.</p>
+        <a href="https://wa.me/420774094052?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82!%20%D0%9C%D0%B5%D0%BD%D0%B5%20%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%8E%D1%80%D0%B8%D0%B4%D0%B8%D1%87%D0%BD%D0%B8%D0%B9%20%D1%81%D1%83%D0%BF%D1%80%D0%BE%D0%B2%D1%96%D0%B4%20%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%BD%D0%B8%D1%86%D1%82%D0%B2%D0%B0%20%D1%83%20%D0%A7%D0%B5%D1%85%D1%96%D1%97."
+           class="btn-whatsapp" target="_blank" rel="noopener" id="wa-btn" data-i18n="wa_btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span data-i18n="wa_btn_text">Написати в WhatsApp</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1327,7 +1330,7 @@
 </footer>
 
 <!-- Sticky CTA -->
-<a href="#contact" class="sticky-cta" id="sticky-cta">
+<a href="https://wa.me/420774094052?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82!%20%D0%9C%D0%B5%D0%BD%D0%B5%20%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%8E%D1%80%D0%B8%D0%B4%D0%B8%D1%87%D0%BD%D0%B8%D0%B9%20%D1%81%D1%83%D0%BF%D1%80%D0%BE%D0%B2%D1%96%D0%B4%20%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%BD%D0%B8%D1%86%D1%82%D0%B2%D0%B0%20%D1%83%20%D0%A7%D0%B5%D1%85%D1%96%D1%97." class="sticky-cta" id="sticky-cta" target="_blank" rel="noopener">
   Залишити запит
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -1399,6 +1402,12 @@
       form_name:"Ім'я", form_company:'Компанія', form_email:'Email', form_phone:'Телефон',
       form_topic:'Тема запиту', form_msg:'Опис ситуації', form_submit:'Надіслати запит',
       foot_brand:'Easy Stavba / Чехія',
+    // WhatsApp contact
+    contact_label:'Написати в WhatsApp', contact_h2:'Опишіть ситуацію — відповімо швидко',
+    contact_lead:'Перший аналіз безкоштовно.<br>Відповідаємо протягом години.',
+    wa_label:'Прямий зв\'язок',
+    wa_note:'Напишіть у WhatsApp — опишіть вашу ситуацію, і ми відповімо протягом години з першою консультацією.',
+    wa_btn:'Написати в WhatsApp', wa_btn_text:'Написати в WhatsApp',
     },
     cs: {
       nav_services:'Služby', nav_about:'O nás', nav_process:'Postup', nav_contact:'Kontakt',
@@ -1462,6 +1471,12 @@
       form_name:'Jméno', form_company:'Firma', form_email:'Email', form_phone:'Telefon',
       form_topic:'Téma poptávky', form_msg:'Popis situace', form_submit:'Odeslat poptávku',
       foot_brand:'Easy Stavba / Česká republika',
+    // WhatsApp contact
+    contact_label:'Napsat na WhatsApp', contact_h2:'Popište situaci — odpovíme rychle',
+    contact_lead:'První analýza zdarma.<br>Odpovídáme do hodiny.',
+    wa_label:'Přímý kontakt',
+    wa_note:'Napište na WhatsApp — popište svou situaci a my odpovíme do hodiny s prvním poradenstvím.',
+    wa_btn:'Napsat na WhatsApp', wa_btn_text:'Napsat na WhatsApp',
     }
   };
 
@@ -1504,6 +1519,10 @@
     document.getElementById('btn-uk').classList.toggle('active', lang === 'uk');
     document.getElementById('btn-cs').classList.toggle('active', lang === 'cs');
     document.getElementById('lang-sw').classList.remove('open');
+    // Update WhatsApp links with language-specific pre-filled message
+    const waLinks = document.querySelectorAll('a[href*="wa.me"]');
+    const waHref = lang === 'cs' ? 'https://wa.me/420774094052?text=Dobr%C3%BD%20den!%20M%C3%A1m%20z%C3%A1jem%20o%20pr%C3%A1vn%C3%AD%20podporu%20stavebn%C3%ADctv%C3%AD%20v%20%C4%8CR.' : 'https://wa.me/420774094052?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82!%20%D0%9C%D0%B5%D0%BD%D0%B5%20%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%8E%D1%80%D0%B8%D0%B4%D0%B8%D1%87%D0%BD%D0%B8%D0%B9%20%D1%81%D1%83%D0%BF%D1%80%D0%BE%D0%B2%D1%96%D0%B4%20%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%BD%D0%B8%D1%86%D1%82%D0%B2%D0%B0%20%D1%83%20%D0%A7%D0%B5%D1%85%D1%96%D1%97.';
+    waLinks.forEach(a => { if (!a.id || a.id !== 'sticky-cta') a.href = waHref; });
     localStorage.setItem('es-lang', lang);
   }
 
