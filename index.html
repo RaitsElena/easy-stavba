@@ -624,11 +624,11 @@
       .hero-ghost { display: none; }
 
       /* Sections */
-      #problems, #services, #process, #contact { padding: 72px 0; }
-      #approach { padding: 72px 0; }
+      #problems, #services, #process, #contact { padding: 60px 0; }
+      #approach { padding: 60px 0; }
       #founder { grid-template-columns: 1fr; }
-      .founder-left { padding: 56px 20px; }
-      .founder-right { min-height: 320px; order: -1; }
+      .founder-left { padding: 48px 20px; }
+      .founder-right { min-height: 300px; order: -1; }
       .founder-name-h { font-size: 2rem; }
 
       /* Problems */
@@ -660,44 +660,55 @@
     }
 
     @media (max-width: 540px) {
-      /* Nav */
+      /* Logo */
       .logo-img { height: 26px; }
-      .hero-features { grid-template-columns: 1fr 1fr; }
 
-      /* Hero */
+      /* Nav */
+      .nav-right { gap: 10px; }
+      .btn-outline { display: none; }
+
+      /* Hero — eliminate huge top gap */
       .hero-breadcrumb { display: none; }
-      #hero { padding-bottom: 48px; }
+      #hero {
+        justify-content: flex-end;
+        min-height: 90vh;
+        padding-bottom: 0;
+      }
+      .hero-inner {
+        padding: 0 20px 36px;
+      }
+      .hero-h1 { margin-bottom: 16px; }
+      .hero-lead { font-size: .92rem; margin-bottom: 20px; }
+      .hero-tags { flex-wrap: wrap; gap: 4px; margin-bottom: 24px; }
+
+      /* Hero features */
+      .hero-features { grid-template-columns: 1fr 1fr; }
+      .hero-feat { padding: 14px 16px; gap: 10px; }
+      .hero-feat-icon { width: 22px; height: 22px; }
+      .hero-feat-text { font-size: .68rem; }
 
       /* Sections */
-      #problems, #services, #process, #contact { padding: 60px 0; }
-      #approach { padding: 60px 0; }
-      .problems-title { margin-bottom: 32px; }
+      #problems, #services, #process, #contact { padding: 52px 0; }
+      #approach { padding: 52px 0; }
+      .problems-title { margin-bottom: 28px; }
+
+      /* Founder */
+      .founder-left { padding: 40px 20px; }
+      .founder-quote { font-size: 1.1rem; padding-bottom: 24px; margin-bottom: 24px; }
+      .stat-row { grid-template-columns: auto 1fr; gap: 16px; padding: 14px 0; }
+      .stat-val { font-size: 1rem; white-space: nowrap; }
+      .stat-desc { font-size: .88rem; }
+      .founder-note { margin-top: 20px; }
 
       /* Process */
       .steps { grid-template-columns: 1fr; }
-      .step { padding: 28px 20px; border-top: none; }
-
-      /* Founder */
-      .founder-left { padding: 48px 20px; }
-      .stat-row { grid-template-columns: 90px 1fr; gap: 12px; }
+      .step { padding: 24px 20px; border-top: none; }
 
       /* Tabs */
-      .tab { padding: 10px 12px; font-size: .62rem; letter-spacing: .06em; }
+      .tab { padding: 10px 10px; font-size: .6rem; letter-spacing: .04em; }
 
       /* Items */
-      .item { gap: 12px; padding: 20px 0; }
-
-      /* Hero features */
-      .hero-features { grid-template-columns: repeat(2, 1fr); }
-      .hero-feat { padding: 18px 20px; }
-      .hero-feat-text { font-size: .7rem; }
-
-      /* Logo */
-      .logo-img { height: 30px; }
-
-      /* Nav right */
-      .nav-right { gap: 12px; }
-      .btn-outline { display: none; }
+      .item { gap: 12px; padding: 18px 0; }
 
       /* Footer */
       .foot-links { flex-wrap: wrap; gap: 14px; }
