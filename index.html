@@ -1447,12 +1447,19 @@
     btn.textContent = 'Відправляємо...';
     btn.disabled = true;
 
+    const timer = setTimeout(() => {
+      btn.textContent = 'Пишіть на info@easystavba.cz';
+      btn.style.background = '#8b3a3a';
+      btn.disabled = false;
+    }, 10000);
+
     try {
       const res = await fetch('https://formsubmit.co/ajax/info@easystavba.cz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       });
+      clearTimeout(timer);
       const json = await res.json();
       if (json.success === 'true' || json.success === true) {
         btn.textContent = 'Запит надіслано ✓';
@@ -1462,7 +1469,8 @@
         throw new Error();
       }
     } catch {
-      btn.textContent = 'Помилка. Пишіть на info@easystavba.cz';
+      clearTimeout(timer);
+      btn.textContent = 'Пишіть на info@easystavba.cz';
       btn.style.background = '#8b3a3a';
       btn.disabled = false;
     }
